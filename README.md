@@ -1,9 +1,12 @@
 # template-entity-row
 
+<!-- ha-marketplace:exclude-start -->
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
+<!-- ha-marketplace:exclude-end -->
 
 Display whatever you want in an entities card row.
 
+<!-- ha-marketplace:exclude-start -->
 For installation instructions [see this guide](https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins).
 
 Install `template-entity-row.js` as a `module`.
@@ -13,6 +16,7 @@ resources:
   - url: /local/template-entity-row.js
     type: module
 ```
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage example
 
