@@ -1,8 +1,15 @@
 # template-entity-row
 
+<!-- ha-marketplace:exclude-start -->
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
+<!-- ha-marketplace:exclude-end -->
 
 Display whatever you want in an entities card row.
+
+<!-- ha-marketplace:exclude-start -->
+On Home Assistant 2026.11 and later, install template-entity-row from the Marketplace, which replaces HACS:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=lovelace-template-entity-row&category=plugin)
 
 For installation instructions [see this guide](https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins).
 
@@ -13,6 +20,7 @@ resources:
   - url: /local/template-entity-row.js
     type: module
 ```
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage example
 
