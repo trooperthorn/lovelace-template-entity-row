@@ -51,13 +51,25 @@ repo's status against it honestly - including where it's short.
       with `state-badge` stubbed as a plain placeholder (a real Home Assistant
       frontend internal, not available outside a running HA frontend), so
       these verify the part of the rendering this card actually controls, not
-      the full visual output a real instance would produce. Baselines seeded
-      and verified passing for real in CI 2026-09-07, after fixing a real
-      issue the first CI run caught: the row's `:host { display: inline }`
+      the full visual output a real instance would produce. The first
+      baselines, seeded in CI on 2026-09-07, did pass, but only because they
+      were byte-identical blank boxes: the row never rendered in the harness.
+      Its styles included `undefined` whenever `hui-generic-entity-row` was
+      not yet defined, and Lit threw while creating the shadow root. A review
+      on 2026-12-07 found this; the styles bug is fixed in `src/main.ts`
+      (covered by `test/render.test.ts`), the harness now creates the row the
+      way Home Assistant does, styles the `state-badge` placeholder from its
+      own shadow root, fails on any uncaught page error, and asserts the
+      row's name, secondary text and state are visible before each
+      screenshot. Both baselines were regenerated on 2026-12-07 in the
+      official `mcr.microsoft.com/playwright:v1.63.0-noble` image (matching
+      the repo's `@playwright/test` version) and pass there. The
+      condition-hidden baseline is still an empty box, which is now correct
+      because the spec first asserts the row rendered and then hid itself.
+      An earlier fix still applies: the row's `:host { display: inline }`
       (correct for its real usage) gave Playwright no stable box to
-      screenshot standalone, fixed with a block-display test wrapper. Not
-      run locally - the sandboxed environment this was built in has no
-      network access to Playwright's browser CDN.
+      screenshot standalone, so the spec wraps it in a block-display test
+      container.
 - [x] Live-verified against a real HA instance, not just unit-tested.
       Deployed 2026-09-07/08 to a real HA 2026.9.1 instance (El Rancho
       Assist): the row loads and registers cleanly (`TEMPLATE-ENTITY-ROW
