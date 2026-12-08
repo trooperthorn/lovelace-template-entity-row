@@ -291,8 +291,17 @@ class TemplateEntityRow extends LitElement {
   }
 
   static get styles() {
+    // Borrow hui-generic-entity-row's styles when Home Assistant has already
+    // defined it, but never pass `undefined` along when it has not (this
+    // resource loaded first, or the row runs outside Home Assistant as in the
+    // visual regression harness). Lit tries to adopt every entry as a
+    // stylesheet while creating the shadow root, so an undefined entry threw
+    // there and the row rendered nothing at all.
+    const genericRowStyles = (
+      customElements.get("hui-generic-entity-row") as any
+    )?.styles;
     return [
-      (customElements.get("hui-generic-entity-row") as any)?.styles,
+      ...(genericRowStyles ? [genericRowStyles] : []),
       css`
         :host {
           display: inline;

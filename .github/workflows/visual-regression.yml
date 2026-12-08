@@ -46,10 +46,11 @@ jobs:
           git diff --cached --quiet && echo "No screenshot changes to commit." || git commit -m "chore: update visual regression baselines"
           git push origin HEAD:${{ github.ref_name }}
 
-      # Compares against the baselines committed in e2e/__screenshots__ -
-      # seeded 2026-09-07 and confirmed passing for real (not just
-      # continue-on-error masking a failure) before this became a blocking
-      # gate.
+      # Compares against the baselines committed in e2e/__screenshots__.
+      # The first baselines (2026-09-07) were blank boxes because the row
+      # never rendered in the harness; they were regenerated on 2026-12-07
+      # after that was fixed, and the spec now asserts the row's text is
+      # visible before each screenshot so a blank render cannot pass again.
       - name: Compare against baseline screenshots
         if: "!(github.event_name == 'workflow_dispatch' && inputs.update_snapshots)"
         run: npm run test:visual
