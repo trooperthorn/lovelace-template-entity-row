@@ -26,6 +26,15 @@ Hand-maintained.
 
 ### Fixed
 
+- The row rendered nothing at all when it was defined before Home Assistant
+  had defined `hui-generic-entity-row`. Its styles borrowed that element's
+  styles through `customElements.get()`, which returned `undefined` in that
+  case, and Lit threw while trying to adopt `undefined` as a stylesheet, so
+  the shadow root never received any content. The borrowed styles are now
+  only included when they exist. This is also why the visual regression
+  baselines seeded on 2026-09-07 were blank boxes; they have been reseeded
+  from a render that is asserted to show the row's name, secondary text and
+  state first.
 - `stateColor` was bound as an attribute (`?stateColor=`) instead of a
   property, which `state-badge` silently ignores (it declares the property
   `attribute: false`) - non-light entities never colored by state. Fixed to
